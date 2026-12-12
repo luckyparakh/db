@@ -1,0 +1,5 @@
+# Rebuilt from dataset/notes_dataset.sql by dataset/build_db.py
+dataset/notes_dataset.db
+# Unpacked copies of the book
+book/unpacked/
+__pycache__/
