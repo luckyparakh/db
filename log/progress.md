@@ -130,7 +130,7 @@ Chapter 1 was started on 11 December 2026. No chapter is finished yet.
 
 | Ch | Chapter | Status |
 | --- | --- | --- |
-| 1 | What Is Relational? | In progress: opening questions answered; topic 1 taught |
+| 1 | What Is Relational? | In progress: topics 1–5 passed (2 retained), topic 6 taught |
 | 2 | Ensuring Your Database Structure Is Sound | Not started |
 | 3 | A Concise History of SQL | Not started |
 | 4 | Creating a Simple Query | Not started |
@@ -155,7 +155,7 @@ Chapter 1 was started on 11 December 2026. No chapter is finished yet.
 
 ## Mistake log
 
-Sixteen mistakes are logged: ten from the diagnostic on 6 December 2026 and six from the chapter 1 opening questions on 11 December 2026. Each one is retested until it is answered correctly from memory.
+Twenty-one mistakes are logged: ten from the diagnostic on 6 December 2026, six from the chapter 1 opening questions on 11 December 2026, two from chapter 1 topic questions on 14 December 2026 and three on 22 December 2026. Each one is retested until it is answered correctly from memory.
 
 | Date | Ch | What went wrong | Correct idea | Retest |
 | --- | --- | --- | --- | --- |
@@ -175,6 +175,11 @@ Sixteen mistakes are logged: ten from the diagnostic on 6 December 2026 and six 
 | 11 Dec 2026 | 1 | Called order–product two one-to-many links, not many-to-many | "Many" in both directions is many-to-many; the linking table OrderItems turns it into two one-to-many links | Ch 1 topic 13 |
 | 11 Dec 2026 | 1 | Said a view is always read-only and built on one table | A view stores only its query, can draw on several tables, and is not always read-only | Ch 1 topic 10 |
 | 11 Dec 2026 | 1 | Said "relational" means tables are related to each other | "Relation" is a set-theory term for a table; "relational" means built from relations | Ch 1 topic 3 |
+| 14 Dec 2026 | 1 | Called an unlabelled, unordered photo folder a database | A database needs organised data kept for a purpose; a heap of data is not one | Ch 1 chapter test |
+| 14 Dec 2026 | 1 | Said the shop database does not record sales | Orders and OrderItems are the sales; to find what is missing, read the tables and their columns | Ch 1 chapter test |
+| 22 Dec 2026 | 1 | Asked from memory what a database needs, answered "relation" | A database is organised data kept for a purpose | Next session |
+| 22 Dec 2026 | 1 | Again said "relational" means the data is related (second time); then gave the "database" reason for why a one-table database is relational | "Relation" = table; a relational database is made of tables, linked or not; foreign keys are not the reason for the name | Ch 1 chapter test |
+| 22 Dec 2026 | 1 | Could not name the problems Codd set out to fix | Redundancy, weak integrity, dependence on physical storage | Ch 1 chapter test |
 
 ## Spaced review schedule
 
@@ -182,10 +187,18 @@ The diagnostic retest (questions 2, 3 and 4, from memory) is due at the start of
 
 Once a chapter is finished, it is reviewed about 1, 3, 7, 21 and 60 days later, and each review date is listed here.
 
+Informal warm-ups before chapter 1 is finished:
+
+| Date | What was retested | Result |
+| --- | --- | --- |
+| 22 Dec 2026 | Ch 1 topics 1 and 2, from memory, after an 8-day gap | Topic 2 right, so Retained. Topic 1 wrong ("relation" instead of organised data kept for a purpose); right on retry the same day; retest next session. |
+
 ## Session log
 
 | Date | What happened |
 | --- | --- |
+| 22 Dec 2026 | Chapter 1. Warm-up on topics 1–2: topic 2 Retained, topic 1 missed (retest next session). Topic 3 questions: 0 of 3 first time, including the "relational = linked" misconception again; retries and a fill-in right, so Passed. Topic 4 (RDBMS history) taught and Passed. Topic 5 (tables) taught and Passed, with all three questions right first time. Topic 6 (columns) taught; its three check questions are set and unanswered. The learner asked how relational, columnar and NoSQL databases differ; added to the notes as "Beyond the book" under topic 3. Three new mistakes logged. Next: topic 1 recall question, topic 6 check questions, then topic 7 (rows). |
+| 14 Dec 2026 | Chapter 1, topics 1–3. Topic 1 check questions: 1 of 3 right first time (wrongly called a photo dump a database, and said sales are not recorded); two retry questions right, so Passed. Topic 2 (operational vs analytical) taught: 2 of 3 right, the third right on retry, so Passed. Topic 3 (origin of the relational model and what "relational" means) taught; its three check questions are set and unanswered. Two new mistakes logged. Next: answer the topic 3 check questions, then teach topic 4 (database management systems and how they evolved). |
 | 11 Dec 2026 (second sitting) | First session in Claude Code. Chapter 1 opening questions answered and corrected: 1 correct, 5 partly or mostly right, 1 not yet (the meaning of "relational"). Six new mistakes logged. Topic 1 (what a database is) taught; its three check questions are set and unanswered. Prompt suggestions turned off in VS Code because the grey suggested text could show likely answers. Next: answer the topic 1 check questions, then teach topic 2 (operational and analytical databases). |
 | 11 Dec 2026 | The learner found reading the book too theory-heavy. Agreed that Claude teaches each chapter topic by topic from the book, with questions after every topic, an eight-step chapter loop, four topic statuses and one tab per chapter nested under its part. The notes must be complete enough to revise and teach from alone. Chapters 1–3 are taught, not skipped. Chapter 1 started: 14 topics listed and seven opening questions set; answers pending. The log was exported to Markdown files in this folder for use with Claude Code in VS Code. |
 | 6 Dec 2026 | Book loaded and read by Claude. Study method and proposed pace agreed. Ten-question diagnostic set and marked: 2 correct, 2 partly correct, 6 not yet. Agreed that the log doubles as teaching notes, with a Markdown backup after each chapter. Notes dataset built, checked and added in its own tab. Next: quick pass of chapters 1–3, then the chapter 4 pre-test. |

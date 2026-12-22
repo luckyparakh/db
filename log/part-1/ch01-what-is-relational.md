@@ -1,6 +1,6 @@
 # Chapter 1: What Is Relational?
 
-Chapter 1 explains how a relational database is built: tables, columns, rows, keys, views and the three kinds of relationship. Teaching started on 11 December 2026. The opening questions are answered and corrected, and topic 1 is taught; its check questions are next.
+Chapter 1 explains how a relational database is built: tables, columns, rows, keys, views and the three kinds of relationship. Teaching started on 11 December 2026. The opening questions are answered and corrected, topics 1–5 are passed (topic 2 retained), and topic 6 is taught; its check questions are next.
 
 The notes for each topic are added below the opening questions as the topic is taught, followed by the chapter test, the harder problems, the key ideas in the learner's words and the common mistakes.
 
@@ -16,18 +16,18 @@ After this chapter a learner can:
 
 ## Checklist
 
-The chapter has 14 topics. Topic 1 is taught; the others are not taught yet. The detailed points and nuances under each topic are written into this file when the topic is taught, so they do not give away the opening questions.
+The chapter has 14 topics. Topics 1, 3, 4 and 5 are passed, topic 2 is retained, topic 6 is taught, and the others are not taught yet. The detailed points and nuances under each topic are written into this file when the topic is taught, so they do not give away the opening questions.
 
 Status moves through four levels: Not taught, Taught (explained with an example), Passed (answered correctly in the same session), Retained (answered correctly again in a later session).
 
 | # | Topic | Book section | Status |
 | --- | --- | --- | --- |
-| 1 | What a database is | Types of Databases | Taught |
-| 2 | Operational and analytical databases | Types of Databases | Not taught |
-| 3 | Where the relational model came from, and what "relational" means | A Brief History of the Relational Model: In the Beginning | Not taught |
-| 4 | Database management systems and how they evolved | A Brief History of the Relational Model: Relational Database Systems | Not taught |
-| 5 | Tables | Anatomy of a Relational Database: Tables | Not taught |
-| 6 | Columns | Anatomy of a Relational Database: Columns | Not taught |
+| 1 | What a database is | Types of Databases | Passed |
+| 2 | Operational and analytical databases | Types of Databases | Retained |
+| 3 | Where the relational model came from, and what "relational" means | A Brief History of the Relational Model: In the Beginning | Passed |
+| 4 | Database management systems and how they evolved | A Brief History of the Relational Model: Relational Database Systems | Passed |
+| 5 | Tables | Anatomy of a Relational Database: Tables | Passed |
+| 6 | Columns | Anatomy of a Relational Database: Columns | Taught |
 | 7 | Rows | Anatomy of a Relational Database: Rows | Not taught |
 | 8 | Primary keys | Anatomy of a Relational Database: Keys | Not taught |
 | 9 | Foreign keys | Anatomy of a Relational Database: Keys | Not taught |
@@ -136,10 +136,365 @@ OrderItems | 22
 - "Organised" and "for a purpose" are both needed. Data that is stored but not organised is not a database.
 - A database models only what its purpose needs; anything outside that purpose is simply not recorded.
 
-**Check questions** (set 11 December 2026; the learner's answers are pending, so the model answers are added after the attempt):
+**Check questions** (set 11 December 2026, answered 14 December 2026):
 
-1. A shop owner keeps a paper notebook. Each line is one sale: date, customer name, item and amount. Is that a database? Why or why not?
-2. A phone folder holds 500 photos with random file names, in no order and with no labels. Is that a database? What would make it one?
-3. Looking at the six table names, name one thing about the shop's business that this database does not record.
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | A shop owner keeps a paper notebook. Each line is one sale: date, customer name, item and amount. Is that a database? | Yes. It is organised (one line per sale, the same facts on each line) and kept for a purpose (tracking sales). The medium does not matter. | Correct |
+| 2 | A phone folder holds 500 photos with random file names, in no order and with no labels. Is that a database? What would make it one? | No. A lot of data is not enough; it is a heap, not an organised collection. It becomes one when each photo has organised facts recorded for a purpose: date taken, place, people, album. A gallery app builds exactly that behind the scenes. | Said yes: confused having data with having organised data |
+| 3 | Looking at the six tables, name one thing about the shop's business that this database does not record. | Any of: stock on hand, payments, delivery addresses, employee pay, purchases from suppliers. To find what is missing, read the tables *and their columns*. | Said "sales", which are recorded (Orders and OrderItems) |
 
-**How to teach it.** Keep it short. Contrast one organised collection (a sales notebook) with one disorganised collection (a photo dump), then ask what the notes dataset leaves out.
+Retry questions, both answered correctly, so the topic is Passed:
+
+| # | Question | Answer |
+| --- | --- | --- |
+| 4 | A spreadsheet has one row per random thing: a recipe, a phone number, a cricket score. Each row has different columns. Is it a database? | No. There is no common subject or purpose, so it is not organised. |
+| 5 | Can the shop's database tell you how many packs of Saffron are in the storeroom right now? | No. No table or column records stock; a database knows only what it was designed to record. |
+
+**Later review (22 December 2026).** Asked from memory what two things a collection needs to be a database, the learner answered "relation", which is wrong: it is organised data kept for a purpose. A retry the same day was right (a box of unsorted receipts is not a database, because it is not organised). The topic stays Passed, not Retained, and is retested next session.
+
+**How to teach it.** Keep it short. Contrast one organised collection (a sales notebook) with one disorganised collection (a photo dump), then ask what the notes dataset leaves out. Learners tend to say any pile of data is a database, and to guess at what is missing without reading the columns; the retry questions target both.
+
+### Topic 2: Operational and analytical databases
+
+**Explanation.** Databases come in two broad kinds.
+
+| | Operational | Analytical |
+| --- | --- | --- |
+| Used for | Running the business day to day: adding, changing and removing data | Looking back: trends, statistics over long periods, tactical and strategic planning |
+| Data is | **Dynamic**: changes constantly and shows the present moment | **Static**: old rows are almost never changed; new rows are added |
+| Freshness | Up to the minute | A **snapshot** as of a point in time, so usually not fully up to date |
+| Source | Entered as things happen | Usually copied and summarised **from an operational database** |
+
+Typical users of operational databases are shops, factories, hospitals and publishers, whose data is always changing. Analytical databases suit work that studies history: market analysis, research labs, long-term reporting.
+
+**Example.** The notes dataset is operational. These orders are still in progress; order 112 may move from Pending to Shipped tomorrow:
+
+```sql
+SELECT OrderID, OrderDate, Status
+FROM Orders
+WHERE Status IN ('Pending', 'Shipped')
+ORDER BY OrderID;
+```
+
+```
+OrderID | OrderDate  | Status
+--------+------------+--------
+110     | 2026-08-25 | Shipped
+111     | 2026-10-12 | Shipped
+112     | 2026-11-28 | Pending
+(3 row(s))
+```
+
+An analytical database would hold summaries derived from it, such as revenue per year without cancelled orders:
+
+```sql
+SELECT strftime('%Y', o.OrderDate)        AS SalesYear,
+       COUNT(DISTINCT o.OrderID)          AS Orders,
+       SUM(oi.Quantity * oi.UnitPrice)    AS Revenue
+FROM Orders o
+JOIN OrderItems oi ON oi.OrderID = o.OrderID
+WHERE o.Status <> 'Cancelled'
+GROUP BY strftime('%Y', o.OrderDate)
+ORDER BY SalesYear;
+```
+
+```
+SalesYear | Orders | Revenue
+----------+--------+--------
+2025      | 3      | 2690
+2026      | 8      | 8190
+(2 row(s))
+```
+
+The 2025 row will never change again. The 2026 row is true only as of the day it was taken. (Joins, grouping and totals are taught in chapters 8 and 12–13. `strftime` is SQLite's way to pull out the year; standard SQL uses `EXTRACT(YEAR FROM OrderDate)`.)
+
+**Nuances.**
+
+- "Static" does not mean nothing is ever added. New periods are added as new rows; existing rows are left alone.
+- An analytical database lagging behind the operational one is expected, not a fault: it is refreshed on a schedule (nightly, monthly).
+- Analytical data is usually derived from operational data, not typed in separately.
+
+**Check questions** (set and answered 14 December 2026):
+
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | A hospital system records patients being admitted, moved between wards and discharged, all day. Operational or analytical? | Operational: day-to-day data that changes constantly. | Correct |
+| 2 | Every month the shop copies its total sales per product into a separate database and never edits those rows. Which kind? Describe its data. | Analytical. Its data is static (rows are not changed once written, only new rows are added), historical, a point-in-time snapshot, and derived from the operational database. | "Analytical" correct; then gave column names (product, month) instead of describing the data. The question said "properties", which was unclear. On retry gave "never updated" and "comes from the operational database": correct. |
+| 3 | A manager checks the analytical database at 4 pm and cannot see an order placed at 2 pm. Is something broken? | No. It is a snapshot, refreshed only at set times, so it is not up to the minute. | Correct |
+
+**Later review (22 December 2026).** Asked from memory for two differences between operational and analytical databases, the learner answered correctly: operational data is day-to-day and can be updated or deleted; analytical data is static and only added to. Topic marked Retained.
+
+**How to teach it.** Use the shop's own open orders for "operational" and a yearly summary for "analytical". Ask "describe its data" rather than "name its properties", which learners read as "name its columns".
+
+### Topic 3: Where the relational model came from, and what "relational" means
+
+**Explanation.**
+
+- Before the relational model, the common models were **hierarchical** and **network**; they now survive mainly in legacy systems. Object, object-relational and OLAP models also exist, and the SQL standard has some extensions for them, but the book stays with the relational model.
+- **Dr. Edgar F. Codd**, a mathematician working at IBM, was unhappy with how the databases of the late 1960s handled large amounts of data. He conceived the relational model in 1969 and published it in June 1970.
+- He aimed to fix three problems: **redundancy** (the same fact stored in many places), **weak integrity** (nothing stopping bad or contradictory data) and **dependence on physical storage** (needing to know how data was laid out to get at it).
+- He based the model on two branches of mathematics: **set theory** and **first-order predicate logic**. Designing and using a database does not need the maths. A predicate is simply a filter (chapter 6), and set ideas return in chapter 7.
+- **"Relational" comes from "relation"**, the set-theory word for what database systems call a **table**. It does *not* come from tables being linked to one another, which is a very common misconception.
+
+| Formal term | Everyday term |
+| --- | --- |
+| Relation | Table |
+| Tuple | Row (record) |
+| Attribute | Column (field) |
+
+**Example.** Customers is a relation; each row is a tuple; Name, City and the others are attributes.
+
+```sql
+SELECT CustomerID, Name, City, JoinDate
+FROM Customers
+WHERE CustomerID <= 3
+ORDER BY CustomerID;
+```
+
+```
+CustomerID | Name        | City   | JoinDate
+-----------+-------------+--------+-----------
+1          | Aarav Shah  | Mumbai | 2024-03-15
+2          | Diya Nair   | Kochi  | 2024-07-02
+3          | Kabir Mehta | Delhi  | 2025-01-20
+(3 row(s))
+```
+
+The query asks for rows by meaning (`CustomerID <= 3`), not by where they sit on disk: Codd's fix for dependence on physical storage.
+
+**Nuances.**
+
+- Expect the formal words (relation, tuple, attribute) in other books, papers and some error messages.
+- Links between tables (foreign keys) are real and important, but they are not where the name comes from.
+
+**Check questions** (set 14 December 2026, answered 22 December 2026):
+
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | A colleague says: "It's called relational because the tables are joined by foreign keys." What is wrong with that? | "Relation" is the set-theory word for a table, so a relational database is one made of relations (tables). Links between tables are real, but they are not where the name comes from. | Repeated the misconception ("for it to be relational, the data should be related"). Second time, after opening question 7. |
+| 2 | In formal terms, what are a tuple and an attribute in Orders? Give one real example of each. | Tuple = one row, such as order 101 below. Attribute = one column, such as `Status`. | Right idea (tuple = a row, attribute = a property of the relation), but the example came from Customers, not Orders |
+| 3 | Name two of the three problems Codd set out to fix. | Any two of: redundancy, weak integrity, dependence on physical storage. | Don't know |
+
+One tuple of Orders:
+
+```sql
+SELECT OrderID, CustomerID, EmployeeID, OrderDate, Status
+FROM Orders
+WHERE OrderID = 101;
+```
+
+```
+OrderID | CustomerID | EmployeeID | OrderDate  | Status
+--------+------------+------------+------------+----------
+101     | 1          | 2          | 2025-11-03 | Delivered
+(1 row(s))
+```
+
+Retry questions, same session:
+
+| # | Question | Answer | Learner's answer |
+| --- | --- | --- | --- |
+| R1 | True or false: a database with just one table and no foreign keys can still be called relational. Why? | True. That one table is a relation, so the database is made of relations. | "True", but gave the reason it is a *database* (organised, has a purpose), not why it is *relational* |
+| R2 | In Products, the row `(8, Saffron, Spice, 900.00, 2)`: what is the row called formally, what is `Category` called, and what is Products called? | Tuple; attribute; relation. | Correct |
+| R3 | Which of Codd's problems does each show? (a) A phone number stored in five places, two of which disagree. (b) A program can save an order for a customer who does not exist. (c) A program must know the file and disk position of a record to find it. | (a) Redundancy; the disagreement is the integrity damage it causes. (b) Weak integrity. (c) Dependence on physical storage. | Correct |
+| R4 | Fill in: "relational" comes from the word ___, which in maths means a ___; so a relational database is made of ___; foreign keys are / are not the reason for the name. | relation; table; tables; are not. | First three blanks right; the last left empty |
+
+Marked Passed on R2, R3 and the fill-in. The foreign-key point is retested in the chapter test.
+
+**How to teach it.** Lead with the misconception, since most learners hold it. Keep dates and names light; the terms table and the "relation = table" point are what matter for later chapters. The true/false question about a one-table database is the best test: a learner who still thinks "relational = linked" answers it wrongly or gives the wrong reason.
+
+**Beyond the book: relational, columnar and NoSQL.** Raised by the learner on 22 December 2026. This is general background, not from the book, which only mentions object, object-relational and OLAP models in passing.
+
+The key is to separate the **logical model** (what the data looks like to you) from the **physical layout** (how it is stored), which is Codd's third fix.
+
+| Kind | What it is | Relational? |
+| --- | --- | --- |
+| Relational | Data held as relations (tables): every row has the same columns, one value per column, keys and integrity rules, queried with SQL | Yes |
+| Columnar (column-oriented) | A **storage layout**: each column's values are stored together on disk instead of each row together. Fast for "total one column over millions of rows", so suited to analytical work. Examples: Amazon Redshift, Snowflake, ClickHouse, DuckDB | Usually yes: you still see tables and write SQL; only the storage underneath differs |
+| NoSQL ("not only SQL") | A family of non-relational models: document (MongoDB), key-value (Redis), wide-column (Cassandra, HBase), graph (Neo4j) | No, even when a product calls its containers "tables" (Cassandra, DynamoDB) |
+
+Nuances:
+
+- Having "tables" does not make a system relational. In NoSQL systems rows *need not* share the same fields, foreign keys are not enforced by the database, and data is often duplicated **on purpose** for speed, which is the opposite of Codd's aim of removing redundancy.
+- Name trap: a **wide-column** store (Cassandra) is NoSQL; a **columnar** database (Redshift) is relational. Do not assume a wide-column store keeps data column by column.
+- The lines blur: PostgreSQL can store JSON documents in a table, and some NoSQL products offer SQL-like languages (Cassandra's CQL).
+- The three things Codd set out to fix are problems, not "laws". Codd's later "12 rules" for what counts as relational are a separate topic, not covered in this chapter.
+
+In one line: relational is a logical model (tables, rows, columns, keys); columnar is a storage layout a relational database can use; NoSQL is a family of non-relational models.
+
+### Topic 4: Database management systems and how they evolved
+
+**Explanation.** A **relational database management system (RDBMS)** is the software used to create, maintain, change and query a relational database. Many also include tools for building applications on top of the data. Keep two words apart: the **database** is the data; the **RDBMS** is the program that manages it (Oracle, SQL Server, PostgreSQL, MySQL, SQLite).
+
+| Era | What happened |
+| --- | --- |
+| Early 1970s: mainframes | The first RDBMSs were research systems: **System R** (IBM, San Jose) and **INGRES** (University of California, Berkeley). They showed the relational idea worked, and companies began moving slowly away from hierarchical and network systems. |
+| 1980s: commercial and PC | Commercial mainframe RDBMSs (Oracle, IBM). Then personal computers: the first PC "databases" were only simple file managers; true PC RDBMSs followed and brought databases to ordinary users' desks. |
+| Late 1980s–1990s: client/server | Users needed to share data, so one central database served many users. This also made data easier to manage and secure. |
+| 1990s onward: data warehouses | Organisations wanted to mine years of stored data for decisions. IBM proposed the **data warehouse**; early attempts failed through complexity and poor performance, and it became practical from the 1990s. **Bill Inmon** is regarded as its father. |
+| Internet and cloud | Websites store and gather data in databases; **XML** became a common way to combine data from different systems. Data is now often kept in the **cloud**, away from the user's site, and reached over the internet from anywhere. |
+
+**Example.** The notes dataset runs on **SQLite**, an RDBMS that keeps the whole database in one file (`dataset/notes_dataset.db`) and runs inside the program that uses it, with no separate server: the opposite of client/server.
+
+```sql
+SELECT sqlite_version() AS SQLiteVersion;
+```
+
+```
+SQLiteVersion
+-------------
+3.37.2
+(1 row(s))
+```
+
+This is the SQLite built into the Python used here (run 22 December 2026). `notes-dataset.md` records that the dataset was first built on SQLite 3.53; the difference does not matter for this course.
+
+**Nuances.**
+
+- "My database is PostgreSQL" mixes the two words: PostgreSQL is the RDBMS, and one PostgreSQL server can hold many databases.
+- A data warehouse is an analytical database (topic 2): years of historical, static data, added to but not changed, used for analysis.
+- Early PC "databases" were file managers, not true RDBMSs.
+
+**Check questions** (set and answered 22 December 2026):
+
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | A friend says "My database is PostgreSQL." What is muddled? | PostgreSQL is the RDBMS (the software), not the database (the data). | Correct |
+| 2 | Put in time order: cloud, client/server, mainframe, PC desktop. | Mainframe, PC desktop, client/server, cloud. | Correct |
+| 3 | A data warehouse is closest to which kind of database from topic 2? Give one reason. | Analytical: it holds years of historical, static data that is added to, not changed, and is used for analysis. | "Analytical" with no reason; reason given correctly on request |
+
+**How to teach it.** Background only: keep it to the database-versus-RDBMS distinction and the order of the eras. Link the data warehouse back to analytical databases.
+
+### Topic 5: Tables
+
+**Explanation.** Tables are the main structures in a relational database. Four rules:
+
+1. **One table, one subject.** Each table is about exactly one specific thing.
+2. **The subject is an object or an event.** An **object** is tangible: a person, place or thing (Customers, Suppliers, Employees, Products). An **event** happens at a point in time and has facts worth recording (an appointment, a lab test, a delivery). Some subjects are both: an order is a thing (the order form) and an event (placed on a date). The Orders table records it mainly as an event, hence `OrderDate`.
+3. **The order of rows and columns does not matter.** A table has no "first row" or "third column"; order is chosen at query time.
+4. **Every table has a primary key** that identifies each row uniquely (topic 8).
+
+Rules 3 and 4 together are why a user never needs to know where a row is physically stored: rows are found by key or by value.
+
+**Example.** These two queries return the same data from Customers; only the presentation differs.
+
+```sql
+SELECT CustomerID, Name, City
+FROM Customers
+WHERE City IN ('Delhi', 'Mumbai')
+ORDER BY CustomerID;
+```
+
+```
+CustomerID | Name        | City
+-----------+-------------+-------
+1          | Aarav Shah  | Mumbai
+3          | Kabir Mehta | Delhi
+5          | Rohan Gupta | Delhi
+7          | Vikram Rao  | Mumbai
+(4 row(s))
+```
+
+```sql
+SELECT City, Name, CustomerID
+FROM Customers
+WHERE City IN ('Delhi', 'Mumbai')
+ORDER BY Name DESC;
+```
+
+```
+City   | Name        | CustomerID
+-------+-------------+-----------
+Mumbai | Vikram Rao  | 7
+Delhi  | Rohan Gupta | 5
+Delhi  | Kabir Mehta | 3
+Mumbai | Aarav Shah  | 1
+(4 row(s))
+```
+
+Same four customers, same facts. `ORDER BY` changes only how the result is shown, never the stored table.
+
+**Nuances.**
+
+- A table's subject is what each row *is*. Customers records a `JoinDate`, and joining is an event, but each row is a person, so it is an object table. A date column does not turn an object table into an event table.
+- Mixing subjects in one table leads straight to Codd's problems: the same fact repeated on many rows (redundancy), and copies that drift apart (integrity).
+
+**Check questions** (set and answered 22 December 2026):
+
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | Object or event, and why: Products, Customers, and a new table Deliveries (DeliveryID, OrderID, DeliveredOn, CourierName)? | Products and Customers are objects; Deliveries is an event, since each delivery happens at a point in time (`DeliveredOn`). | Correct; also asked whether a customer joining makes Customers an event (see nuances) |
+| 2 | A table `ShopStuff` has CustomerName, ProductName, SupplierCity, EmployeeHireDate. Which rule does it break, and what instead? | One table, one subject: it mixes four subjects. Split it into Customers, Products, Suppliers and Employees. | Correct: "not about one subject; has customer details, product details…" |
+| 3 | True or false: after a query with `ORDER BY Name DESC`, Customers is stored in reverse name order. | False. ORDER BY affects only the query's result, never the stored table. | Correct |
+
+**How to teach it.** Show the same data in two orders first, then ask the true/false question; it targets the common ORDER BY confusion. Use a date column in an object table to test the object-versus-event idea.
+
+### Topic 6: Columns
+
+**Explanation.** A column is the **smallest structure** in a database and the place where data is actually stored. Three rules:
+
+1. **A column is one characteristic of the table's subject.** In Customers, `Name`, `City` and `JoinDate` all describe the customer. A column that describes something else belongs in another table.
+2. **One value per column per row, never a list.** `City` holds `Delhi`, not `Delhi, Pune`.
+3. **The name says what kind of value goes in.** `City` and `OrderDate` are clear; `Info`, `Data1` or `Misc` are warning signs.
+
+The quality of the information you get out of a database depends directly on how carefully its columns were designed and kept accurate.
+
+**Example.** A badly designed table that keeps each order's products as one text list, built on the fly from the real data with a `WITH` clause (the real tables are not changed). Searching the list for "Black" to find Black Pepper orders:
+
+```sql
+WITH BadOrders AS (
+    SELECT oi.OrderID, group_concat(p.ProductName, ', ') AS ProductList
+    FROM OrderItems oi
+    JOIN Products p ON p.ProductID = oi.ProductID
+    WHERE oi.OrderID IN (101, 104, 107, 110)
+    GROUP BY oi.OrderID
+)
+SELECT OrderID, ProductList
+FROM BadOrders
+WHERE ProductList LIKE '%Black%'
+ORDER BY OrderID;
+```
+
+```
+OrderID | ProductList
+--------+-------------------------------------------------
+101     | Assam Black Tea, Black Pepper
+104     | Assam Black Tea, Turmeric Powder, Tea Infuser
+107     | Assam Black Tea, Masala Chai Blend, Black Pepper
+110     | Black Pepper, Green Cardamom
+(4 row(s))
+```
+
+Order 104 is wrong: "Assam Black Tea" also contains "Black". With one product per row, as OrderItems really stores it, the question is exact:
+
+```sql
+SELECT oi.OrderID, p.ProductName
+FROM OrderItems oi
+JOIN Products p ON p.ProductID = oi.ProductID
+WHERE oi.OrderID IN (101, 104, 107, 110)
+  AND p.ProductName = 'Black Pepper'
+ORDER BY oi.OrderID;
+```
+
+```
+OrderID | ProductName
+--------+-------------
+101     | Black Pepper
+107     | Black Pepper
+110     | Black Pepper
+(3 row(s))
+```
+
+**Nuances.**
+
+- Lists in a column make searching unreliable, and counting, sorting and totalling hard. Chapter 2 goes deeper.
+- `group_concat` is SQLite's function (standard SQL has `LISTAGG`, PostgreSQL `string_agg`), and SQLite does not guarantee the order of items in the list. It is used here only to build the bad example.
+
+**Check questions** (set 22 December 2026; the learner's answers are pending, so the model answers are added after the attempt):
+
+1. A Products table has a column `Details` holding values like `Tea / 320 / Brahmaputra Tea Co`. Which rules does it break, and what columns would you use instead?
+2. An Employees table has a column `PhoneNumbers` holding `98200 11111, 98200 22222`. What is wrong, and name one query that becomes hard.
+3. Should Customers have a column `ProductName` for "the product they like most"? Think about which subject it describes.
+
+**How to teach it.** Show the false match from a list column before stating the one-value rule; seeing order 104 wrongly returned makes the rule obvious.
