@@ -1,6 +1,6 @@
 # Chapter 1: What Is Relational?
 
-Chapter 1 explains how a relational database is built: tables, columns, rows, keys, views and the three kinds of relationship. Teaching started on 11 December 2026. The opening questions are answered and corrected, topics 1–5 are passed (topic 2 retained), and topic 6 is taught; its check questions are next.
+Chapter 1 explains how a relational database is built: tables, columns, rows, keys, views and the three kinds of relationship. Teaching started on 11 December 2026. All 14 topics are taught: topics 1 and 2 are retained and topics 3–14 are passed. The chapter test is set; the learner's answers are next.
 
 The notes for each topic are added below the opening questions as the topic is taught, followed by the chapter test, the harder problems, the key ideas in the learner's words and the common mistakes.
 
@@ -16,26 +16,26 @@ After this chapter a learner can:
 
 ## Checklist
 
-The chapter has 14 topics. Topics 1, 3, 4 and 5 are passed, topic 2 is retained, topic 6 is taught, and the others are not taught yet. The detailed points and nuances under each topic are written into this file when the topic is taught, so they do not give away the opening questions.
+The chapter has 14 topics, all taught. Topics 1 and 2 are retained and topics 3–14 are passed. The detailed points and nuances under each topic are written into this file when the topic is taught, so they do not give away the opening questions.
 
 Status moves through four levels: Not taught, Taught (explained with an example), Passed (answered correctly in the same session), Retained (answered correctly again in a later session).
 
 | # | Topic | Book section | Status |
 | --- | --- | --- | --- |
-| 1 | What a database is | Types of Databases | Passed |
+| 1 | What a database is | Types of Databases | Retained |
 | 2 | Operational and analytical databases | Types of Databases | Retained |
 | 3 | Where the relational model came from, and what "relational" means | A Brief History of the Relational Model: In the Beginning | Passed |
 | 4 | Database management systems and how they evolved | A Brief History of the Relational Model: Relational Database Systems | Passed |
 | 5 | Tables | Anatomy of a Relational Database: Tables | Passed |
-| 6 | Columns | Anatomy of a Relational Database: Columns | Taught |
-| 7 | Rows | Anatomy of a Relational Database: Rows | Not taught |
-| 8 | Primary keys | Anatomy of a Relational Database: Keys | Not taught |
-| 9 | Foreign keys | Anatomy of a Relational Database: Keys | Not taught |
-| 10 | Views | Anatomy of a Relational Database: Views | Not taught |
-| 11 | One-to-one relationships | Anatomy of a Relational Database: Relationships | Not taught |
-| 12 | One-to-many relationships | Anatomy of a Relational Database: Relationships | Not taught |
-| 13 | Many-to-many relationships | Anatomy of a Relational Database: Relationships | Not taught |
-| 14 | Why learn this, and how database theory differs from database design | What's in It for You? | Not taught |
+| 6 | Columns | Anatomy of a Relational Database: Columns | Passed |
+| 7 | Rows | Anatomy of a Relational Database: Rows | Passed |
+| 8 | Primary keys | Anatomy of a Relational Database: Keys | Passed |
+| 9 | Foreign keys | Anatomy of a Relational Database: Keys | Passed |
+| 10 | Views | Anatomy of a Relational Database: Views | Passed |
+| 11 | One-to-one relationships | Anatomy of a Relational Database: Relationships | Passed |
+| 12 | One-to-many relationships | Anatomy of a Relational Database: Relationships | Passed |
+| 13 | Many-to-many relationships | Anatomy of a Relational Database: Relationships | Passed |
+| 14 | Why learn this, and how database theory differs from database design | What's in It for You? | Passed |
 
 Topics 1–4 and 14 are background and are taught quickly. Topics 5–13 are the core of the chapter.
 
@@ -152,6 +152,10 @@ Retry questions, both answered correctly, so the topic is Passed:
 | 5 | Can the shop's database tell you how many packs of Saffron are in the storeroom right now? | No. No table or column records stock; a database knows only what it was designed to record. |
 
 **Later review (22 December 2026).** Asked from memory what two things a collection needs to be a database, the learner answered "relation", which is wrong: it is organised data kept for a purpose. A retry the same day was right (a box of unsorted receipts is not a database, because it is not organised). The topic stays Passed, not Retained, and is retested next session.
+
+**Later review (23 December 2026).** Asked the same question from memory, the learner gave half: "organised", without "kept for a purpose". Completed correctly when prompted. Still Passed, not Retained; retest next session.
+
+**Later review (25 December 2026).** Answered from memory: "organised and purpose". Correct, so the topic is Retained.
 
 **How to teach it.** Keep it short. Contrast one organised collection (a sales notebook) with one disorganised collection (a photo dump), then ask what the notes dataset leaves out. Learners tend to say any pile of data is a database, and to guess at what is missing without reading the columns; the retry questions target both.
 
@@ -491,10 +495,491 @@ OrderID | ProductName
 - Lists in a column make searching unreliable, and counting, sorting and totalling hard. Chapter 2 goes deeper.
 - `group_concat` is SQLite's function (standard SQL has `LISTAGG`, PostgreSQL `string_agg`), and SQLite does not guarantee the order of items in the list. It is used here only to build the bad example.
 
-**Check questions** (set 22 December 2026; the learner's answers are pending, so the model answers are added after the attempt):
+**Check questions** (set 22 December 2026, answered 23 December 2026):
 
-1. A Products table has a column `Details` holding values like `Tea / 320 / Brahmaputra Tea Co`. Which rules does it break, and what columns would you use instead?
-2. An Employees table has a column `PhoneNumbers` holding `98200 11111, 98200 22222`. What is wrong, and name one query that becomes hard.
-3. Should Customers have a column `ProductName` for "the product they like most"? Think about which subject it describes.
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | A Products table has a column `Details` holding values like `Tea / 320 / Brahmaputra Tea Co`. Which rules does it break, and what columns would you use instead? | It packs three characteristics into one column (breaks one value per column), and the name `Details` does not say what it holds (breaks the naming rule). The parts are category, price and supplier: use `Category`, `Price` and `SupplierID`, with the supplier stored as an ID linking to Suppliers, not as a name. | Half: saw that it holds several characteristics, but named the parts as product name. The question did not say what each part was, which made it harder than intended. |
+| 2 | An Employees table has a column `PhoneNumbers` holding `98200 11111, 98200 22222`. What is wrong, and name one query that becomes hard. | It holds a list. Finding the employee with a given number needs a text search, with the same false-match risk as the "Black" example. The plural name is itself a warning sign. | Correct: "contains a list; find employee by phone number" |
+| 3 | Should Customers have a column `ProductName` for "the product they like most"? | A favourite product is a fact about the customer, so it can belong in Customers, but storing the product's name copies product data (redundancy). Store `FavouriteProductID` as a foreign key to Products. | Correct, with the foreign-key design proposed unprompted |
 
-**How to teach it.** Show the false match from a list column before stating the one-value rule; seeing order 104 wrongly returned makes the rule obvious.
+Retry, same session:
+
+| # | Question | Answer | Learner's answer |
+| --- | --- | --- | --- |
+| R1 | An Orders table has a column `Info` holding `2026-11-28 / Pending / Tarun Bose`. What is wrong, and which real Orders columns replace it? | Vague name; several characteristics in one column; the employee's name belongs in Employees. Replace with `OrderDate`, `Status` and `EmployeeID`. | Correct |
+
+**How to teach it.** Show the false match from a list column before stating the one-value rule; seeing order 104 wrongly returned makes the rule obvious. When asking a learner to split a packed column, say what each part is, or use a value whose parts are obvious.
+
+### Topic 7: Rows
+
+**Explanation.** A row is one unique instance of the table's subject: one customer, one product, one order.
+
+1. **Every row has every column**, even when a value is missing. A missing value is marked **NULL** ("no value recorded") and is still part of the row.
+2. **Each row is unique**, and its primary key value identifies it across the whole database.
+3. **Rows have no built-in order.** "First" or "fifth" only has meaning in a sorted query result.
+4. **Rows are how tables connect**: relationships are about how a row in one table matches rows in another.
+
+**Example.** Sana Khan's city was not recorded, but her row still has the City column:
+
+```sql
+SELECT CustomerID, Name, City, JoinDate
+FROM Customers
+WHERE CustomerID = 6;
+```
+
+```
+CustomerID | Name      | City | JoinDate
+-----------+-----------+------+-----------
+6          | Sana Khan | NULL | 2025-09-05
+(1 row(s))
+```
+
+Her key, 6, identifies her in Orders too:
+
+```sql
+SELECT OrderID, CustomerID, OrderDate, Status
+FROM Orders
+WHERE CustomerID = 6;
+```
+
+```
+OrderID | CustomerID | OrderDate  | Status
+--------+------------+------------+----------
+108     | 6          | 2026-04-17 | Delivered
+(1 row(s))
+```
+
+**Nuances.**
+
+- NULL is not zero and not an empty string; it means no value was recorded. Its behaviour in comparisons is taught in chapters 5–6.
+- Two rows may share every value except the primary key; the key is what makes them different rows.
+- To make "the 5th customer" meaningful, choose a sort: "the 5th customer to join".
+
+```sql
+SELECT CustomerID, Name, JoinDate
+FROM Customers
+ORDER BY JoinDate
+LIMIT 1 OFFSET 4;   -- skip 4 rows, take 1
+```
+
+```
+CustomerID | Name        | JoinDate
+-----------+-------------+-----------
+5          | Rohan Gupta | 2025-06-30
+(1 row(s))
+```
+
+`LIMIT … OFFSET` is SQLite, PostgreSQL and MySQL; standard SQL writes `OFFSET 4 ROWS FETCH FIRST 1 ROW ONLY`. Both are taught in chapter 4.
+
+**Check questions** (set and answered 23 December 2026):
+
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | Sana Khan's City is NULL. Does her row have 3 columns or 4? | 4. Every row has every column; NULL marks the missing value. | Correct |
+| 2 | Two customers have the same Name, City and JoinDate. Allowed? How are they told apart? | Allowed; the primary key (`CustomerID`) tells them apart. | Correct; added that the key is often generated by autoincrement |
+| 3 | "Show me the 5th customer in the table." What is wrong, and how would you rewrite it? | Rows have no built-in order, so "5th" means nothing until a sort is chosen: for example, the 5th customer by join date. | Correct |
+
+**How to teach it.** Use the NULL row to show that a missing value does not shorten a row, then the "5th customer" request to test the no-order rule.
+
+### Topic 8: Primary keys
+
+**Explanation.** A key is a column with a special job; the two most important are the primary key and the foreign key. A **primary key** is one or more columns whose value identifies exactly one row. A one-column key is **simple** (`CustomerID`); a key of two or more columns is **composite** (`OrderID + ProductID` in OrderItems).
+
+A primary key:
+
+1. Identifies one row across the whole database.
+2. Identifies its table: a `CustomerID` column anywhere points back to Customers.
+3. Guarantees no duplicate rows (**table-level integrity**).
+4. Lets other tables link to the row (topic 9).
+5. Is never NULL.
+
+Every table should have one.
+
+**Example.** Each statement was run separately and rolled back.
+
+```sql
+INSERT INTO Customers (CustomerID, Name, City, JoinDate)
+VALUES (6, 'Neha Kapoor', 'Pune', '2026-12-23');
+```
+
+```
+SQL error: UNIQUE constraint failed: Customers.CustomerID
+```
+
+```sql
+INSERT INTO OrderItems (OrderID, ProductID, Quantity, UnitPrice)
+VALUES (101, 1, 5, 300.00);
+```
+
+```
+SQL error: UNIQUE constraint failed: OrderItems.OrderID, OrderItems.ProductID
+```
+
+A new pair is accepted:
+
+```sql
+INSERT INTO OrderItems (OrderID, ProductID, Quantity, UnitPrice)
+VALUES (101, 2, 1, 450.00);
+SELECT OrderID, ProductID, Quantity FROM OrderItems WHERE OrderID = 101;
+```
+
+```
+OrderID | ProductID | Quantity
+--------+-----------+---------
+101     | 1         | 2
+101     | 2         | 1
+101     | 4         | 1
+(3 row(s))
+```
+
+**Nuances.**
+
+- In a composite key, each column may repeat on its own; only the combination must be unique.
+- A good key does not change. Names make poor keys because they repeat and change.
+- SQLite vs the standard: in standard SQL a primary key column can never be NULL. SQLite, for historical reasons, allows NULL in a primary key column unless the column is `INTEGER PRIMARY KEY` or declared `NOT NULL`. The notes dataset declares the OrderItems key columns `NOT NULL`, so it behaves like the standard.
+
+**Check questions** (set and answered 23 December 2026):
+
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | Write the composite primary key of OrderItems, and explain why `ProductID` alone cannot be the key. | `OrderID + ProductID`. A product appears on many orders: product 2 is on orders 102, 106, 109 and 112. | Correct |
+| 2 | Could `Name` be the primary key of Customers? | No: two customers can share a name, and names change. | Correct (shared names) |
+| 3 | True or false: a primary key value can be NULL if we don't know it yet. | False. NULL means unknown, so it cannot identify a row and nothing could link to it. | Correct ("false, or we could have duplicate rows") |
+
+**How to teach it.** Let the database reject a duplicate key, then accept a new composite pair; seeing both errors and the success makes "only the combination is unique" concrete.
+
+### Topic 9: Foreign keys
+
+**Explanation.** To link two tables, copy the primary key of one into the other; in the second table that column is a **foreign key**. `Orders.CustomerID` is a foreign key pointing to `Customers.CustomerID`. It is "foreign" because Orders already has its own primary key (`OrderID`).
+
+A foreign key:
+
+1. Makes the link: each order row says which customer it belongs to.
+2. Protects the link: every foreign key value must match an existing primary key value (**relationship-level integrity**). This prevents **orphan rows**, such as an order with no real customer.
+
+**Example.** Adding an order for customer 99 fails (opening question 4). Deleting a customer who still has orders also fails:
+
+```sql
+DELETE FROM Customers WHERE CustomerID = 6;
+```
+
+```
+SQL error: FOREIGN KEY constraint failed
+```
+
+A foreign key may be NULL when the column allows it, meaning "not linked to anything":
+
+```sql
+SELECT OrderID, CustomerID, EmployeeID, Status
+FROM Orders
+WHERE OrderID IN (108, 112);
+```
+
+```
+OrderID | CustomerID | EmployeeID | Status
+--------+------------+------------+----------
+108     | 6          | 2          | Delivered
+112     | 4          | NULL       | Pending
+(2 row(s))
+```
+
+**Nuances.**
+
+- A primary key can never be NULL; a foreign key can, unless the column is declared `NOT NULL` (as `Orders.CustomerID` is).
+- NULL in a foreign key is no link, not a broken link.
+- Integrity is enforced in both directions: you cannot add a row pointing at nothing, and you cannot delete a row that others still point at.
+- SQLite enforces foreign keys only after `PRAGMA foreign_keys = ON`, which `run_sql.py` sets (see opening question 4).
+
+**Check questions** (set and answered 23 December 2026):
+
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | Name the foreign key in Products, and what it points to. | `SupplierID`, pointing to `Suppliers.SupplierID`. | Correct |
+| 2 | Why did deleting customer 6 fail, and what would go wrong if it were allowed? | Order 108 still points at customer 6; deleting her would leave an orphan order. | Correct |
+| 3 | Why may `Orders.EmployeeID` be NULL but not `Orders.CustomerID`? | Every order is placed by a customer, but online orders have no employee. | Correct on the customer side; the online-order side was added in feedback |
+
+**How to teach it.** Show integrity in both directions (insert for a missing customer, delete of a customer with orders), then the NULL foreign key on order 112.
+
+### Topic 10: Views
+
+**Explanation.** A view is a **virtual table**: a saved query that shows columns from one or more tables, called its **base tables**.
+
+- It stores no data; the database keeps only its definition. Each use reads fresh data from the base tables.
+- Tables are designed one subject each, but answers usually span subjects; a view puts them together once for reuse.
+- Many systems call a view a **saved query** or just a **query**.
+- Whether you can change data through a view depends on the system and the view. Standard SQL allows it for simple views (for example one table, no totals). SQLite views are read-only unless `INSTEAD OF` triggers are added. (Updatable views are beyond chapter 1.)
+
+**Example.** All of this was run in one rolled-back transaction.
+
+```sql
+CREATE VIEW CustomerOrders AS
+SELECT o.OrderID, c.Name, o.OrderDate, o.Status
+FROM Orders o
+JOIN Customers c ON c.CustomerID = o.CustomerID;
+
+SELECT * FROM CustomerOrders WHERE Name LIKE 'Diya%' ORDER BY OrderID;
+```
+
+```
+OrderID | Name      | OrderDate  | Status
+--------+-----------+------------+----------
+102     | Diya Nair | 2025-11-18 | Delivered
+110     | Diya Nair | 2026-08-25 | Shipped
+(2 row(s))
+```
+
+Change the name in the base table only, then query the view again:
+
+```sql
+UPDATE Customers SET Name = 'Diya N. Menon' WHERE CustomerID = 2;
+SELECT * FROM CustomerOrders WHERE OrderID IN (102, 110) ORDER BY OrderID;
+```
+
+```
+OrderID | Name          | OrderDate  | Status
+--------+---------------+------------+----------
+102     | Diya N. Menon | 2025-11-18 | Delivered
+110     | Diya N. Menon | 2026-08-25 | Shipped
+(2 row(s))
+```
+
+What the database stores for the view is only its query:
+
+```sql
+SELECT type, name, sql FROM sqlite_master WHERE name = 'CustomerOrders';
+```
+
+```
+type | name           | sql
+-----+----------------+------------------------------------------------------------------------------------------------------------------------------
+view | CustomerOrders | CREATE VIEW CustomerOrders AS SELECT o.OrderID, c.Name, o.OrderDate, o.Status FROM Orders o JOIN Customers c ON c.CustomerID = o.CustomerID
+(1 row(s))
+```
+
+(`sqlite_master` is SQLite's own catalogue; other systems use `INFORMATION_SCHEMA.VIEWS` or similar.)
+
+**Nuances.**
+
+- Chapter 1 gives only the definition. The book's view is that almost every query you write is a view, so views run through the whole book; joins come in chapters 8–9.
+- Opening question 6 was answered "a read-only virtual table of a table": right that it stores no data, wrong on "one table" and on "always read-only".
+
+**Check questions** (set 23 December 2026, answered 25 December 2026):
+
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | What are base tables? Name the base tables of `CustomerOrders`. | The tables a view draws its data from: Orders and Customers. | Correct |
+| 2 | After an order's status changes in Orders, do you need to refresh the view? | No. A view is only a stored query; each use runs it against the live base tables. | Correct |
+| 3 | A teammate says, "Views are read-only copies of one table." Correct the mistakes. | Not *copies*: a view stores no data, only its query. Not *one table*: it can draw on several. Not *always read-only*: that depends on the system and the view (SQLite views are read-only; simple views are updatable in standard SQL). | Fixed "one table" and said "not read-only" (should be "not always read-only"); missed "copies". The question said "both mistakes" when there were three. |
+
+**How to teach it.** Change a base table and query the view again: the view changing by itself proves it holds no copy. When asking the learner to correct a sentence, do not state how many mistakes it has unless the count is right.
+
+### Topic 11: One-to-one relationships
+
+**Explanation.** Two tables are related when rows in one can be matched with rows in the other. There are three kinds: one-to-one, one-to-many and many-to-many.
+
+In a **one-to-one** relationship, each row in the first table matches at most one row in the second, and each row in the second matches exactly one row in the first.
+
+- One table is the **primary table**, the other the **secondary table**.
+- The link is made by copying the primary table's key into the secondary table as a foreign key. In nearly all cases that column is **also the secondary table's primary key**, which is what prevents a second matching row.
+- The **primary** table is the one whose rows can exist on their own. A secondary row cannot be added unless its primary row already exists.
+- One-to-one is rare. It usually comes from splitting a table in two for **confidentiality**, so that access to the sensitive part can be restricted.
+
+**Example.** The notes dataset has no one-to-one pair, so a temporary `EmployeePay` table was created and rolled back. **The salary figures are invented for the example.**
+
+```sql
+CREATE TABLE EmployeePay (
+    EmployeeID    INTEGER PRIMARY KEY REFERENCES Employees (EmployeeID),
+    MonthlySalary DECIMAL(10,2) NOT NULL
+);
+INSERT INTO EmployeePay VALUES (1, 85000), (2, 52000), (3, 50000);
+SELECT e.EmployeeID, e.Name, p.MonthlySalary
+FROM Employees e LEFT JOIN EmployeePay p ON p.EmployeeID = e.EmployeeID
+ORDER BY e.EmployeeID;
+```
+
+```
+EmployeeID | Name        | MonthlySalary
+-----------+-------------+--------------
+1          | Anita Joshi | 85000
+2          | Farhan Ali  | 52000
+3          | Priya Menon | 50000
+4          | Tarun Bose  | NULL
+(4 row(s))
+```
+
+Tarun Bose has no pay row, which is allowed: a primary row can exist alone. A second pay row for employee 1 failed with `UNIQUE constraint failed: EmployeePay.EmployeeID`, and a pay row for employee 99 failed with `FOREIGN KEY constraint failed`. (`LEFT JOIN` is taught in chapter 9.)
+
+**Nuances.**
+
+- The shared column has two jobs: as primary key it stops duplicates; as foreign key it stops orphans.
+- Choose the primary table by asking which rows can exist without a match on the other side.
+
+**Check questions** (set and answered 25 December 2026):
+
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | In `EmployeePay`, which table is primary and which secondary, and why? | Employees is primary, EmployeePay secondary: an employee can exist without a pay row, but a pay row cannot exist without its employee. | Correct ("salary can't create an employee") |
+| 2 | `EmployeeID` in EmployeePay has two jobs. What are they, and which stops two pay rows for one employee? | Primary key and foreign key; the primary key job stops duplicates. | Correct |
+| 3 | Give a real-life reason, other than salary, to split a table one-to-one. | Any sensitive data kept apart for restricted access: bank details, medical records, ID documents. | Correct (bank details) |
+
+**How to teach it.** Build a small confidential table, then show the two failures (duplicate, orphan) and the allowed missing row.
+
+### Topic 12: One-to-many relationships
+
+**Explanation.** In a **one-to-many** relationship, one row in the first table can match many rows in the second, but each row in the second matches only one row in the first. It is the most common kind.
+
+- The foreign key always goes on the **"many" side**: copy the key of the "one" table into the "many" table.
+- The reverse would not work, because a column holds one value (topic 6). Each order has room for one `CustomerID`; a customer row would need a list of OrderIDs.
+
+**Example.** Customers → Orders.
+
+```sql
+SELECT CustomerID, Name FROM Customers WHERE CustomerID = 1;
+SELECT OrderID, CustomerID, OrderDate FROM Orders WHERE CustomerID = 1 ORDER BY OrderID;
+```
+
+```
+CustomerID | Name
+-----------+-----------
+1          | Aarav Shah
+(1 row(s))
+
+OrderID | CustomerID | OrderDate
+--------+------------+-----------
+101     | 1          | 2025-11-03
+103     | 1          | 2025-12-09
+107     | 1          | 2026-03-05
+(3 row(s))
+```
+
+**Nuances.**
+
+- "Many" includes zero: Vikram Rao and Zoya Das have no orders yet.
+- The notes dataset has five one-to-many links: Customers → Orders, Employees → Orders, Orders → OrderItems, Products → OrderItems, Suppliers → Products. Employees → Employees (`ManagerID`) is a sixth.
+- A table can be in a one-to-many relationship with itself (**self-referencing**): a manager row is the "one", the staff rows are the "many". Joining a table to itself is taught in chapter 8.
+- Repeating columns such as `Order1`, `Order2`, `Order3` are the wrong fix: they cap the number, leave empty columns, and make searching mean checking every column.
+
+**Check questions** (set and answered 25 December 2026):
+
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | Find two other one-to-many relationships in the dataset, with the "one" table, "many" table and foreign key. | Any two of: Orders → OrderItems (`OrderID`), Suppliers → Products (`SupplierID`), Employees → Orders (`EmployeeID`), Products → OrderItems (`ProductID`). | Correct (Orders → OrderItems, Suppliers → Products) |
+| 2 | Why not add `Order1`, `Order2`, `Order3` to Customers? Two problems. | A fourth order has nowhere to go; customers with fewer orders leave empty columns; finding who placed an order means searching three columns. | Correct (limit and wasted columns; also called the names unclear) |
+| 3 | `ManagerID` in Employees points to another Employees row. Which is the "one" side and which the "many"? | Both are Employees: the manager's row is the one, the staff rows are the many. | Correct |
+
+**How to teach it.** Show one customer and her orders, then ask why the key cannot go the other way; the one-value-per-column rule answers it.
+
+### Topic 13: Many-to-many relationships
+
+**Explanation.** In a **many-to-many** relationship, one row in the first table matches many rows in the second, and one row in the second matches many rows in the first: an order holds many products, and a product is on many orders.
+
+- A foreign key cannot go on either side, because each side would need a list. A many-to-many left like that is **unresolved**.
+- The fix is a **linking table** built from a copy of each table's primary key. Those columns have two jobs: **together** they form the linking table's composite primary key; **separately** each is a foreign key to its own table.
+- The linking table turns one many-to-many into two one-to-many relationships: Orders → OrderItems ← Products.
+- A linking table can store **facts about the link itself**, such as quantity and price charged, and often records an event.
+
+**Example.** OrderItems is the linking table.
+
+```sql
+SELECT oi.OrderID, oi.ProductID, p.ProductName, oi.Quantity, oi.UnitPrice,
+       p.Price AS ListPriceNow
+FROM OrderItems oi
+JOIN Products p ON p.ProductID = oi.ProductID
+WHERE oi.OrderID = 101 OR oi.ProductID = 5
+ORDER BY oi.OrderID, oi.ProductID;
+```
+
+```
+OrderID | ProductID | ProductName     | Quantity | UnitPrice | ListPriceNow
+--------+-----------+-----------------+----------+-----------+-------------
+101     | 1         | Assam Black Tea | 2        | 300       | 320
+101     | 4         | Black Pepper    | 1        | 180       | 180
+102     | 5         | Green Cardamom  | 1        | 620       | 650
+105     | 5         | Green Cardamom  | 2        | 650       | 650
+110     | 5         | Green Cardamom  | 1        | 650       | 650
+(5 row(s))
+```
+
+Order 101 has many products; Green Cardamom is on many orders. `UnitPrice` belongs to the link: order 102 sold cardamom at 620 while today's list price is 650.
+
+**Nuances.**
+
+- Putting a few columns of one table into the other does not resolve a many-to-many; it creates lists or repeated columns and integrity problems.
+- The linking table's key (`OrderID + ProductID`) allows one row per pair. If the same pair can legitimately occur twice (a student retaking a course), the key needs another column such as the term; that is a chapter 2 design question.
+
+**Check questions** (set and answered 25 December 2026):
+
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | Customers–Orders and Orders–Products: which is one-to-many, which many-to-many, and which table makes the many-to-many work? | Customers–Orders is one-to-many; Orders–Products is many-to-many, resolved by OrderItems. | Half: many-to-many and OrderItems right, but called Customers–Orders one-to-one |
+| 2 | In OrderItems, `OrderID` and `ProductID` each have two jobs. Name them. | Together the composite primary key; separately each a foreign key. | Correct |
+| 3 | Students and Courses: design the linking table, its key columns and one extra column about the link. | For example `StudentCourses (StudentID, CourseID, Grade)` with key `StudentID + CourseID`; Grade describes the link. | Correct: `StudentCourses (StudentID, CourseID, Grade, DateTaken)` |
+
+Retry, same session:
+
+| # | Question | Answer | Learner's answer |
+| --- | --- | --- | --- |
+| R1 | One-to-one, one-to-many or many-to-many, with evidence: (a) Customers–Orders (b) Employees–EmployeePay (c) Suppliers–Products | (a) One-to-many: Aarav Shah has three orders. (b) One-to-one: the shared key allows at most one pay row per employee. (c) One-to-many: a supplier supplies many products, each product has at most one supplier. | Correct (evidence for (b) not given) |
+
+**How to teach it.** Show one order with many products and one product on many orders in the same result, then point at the columns that describe the link itself.
+
+### Topic 14: Why learn this, and how database theory differs from database design
+
+**Explanation.**
+
+- The book's case for learning the relational model (written in 2018): it is the most widely used data model; most business data is kept in relational databases; it has lasted over 40 years through object-oriented programs, the web and the cloud; nearly all commercial DBMS software is relational (though purists such as C. J. Date and Fabian Pascal question whether any of it is truly relational).
+- Knowing the model makes it easier to build applications on a database, makes an RDBMS's tools feel intuitive, and is the foundation for SQL, the standard language for relational databases.
+- For a job in the database field the book recommends knowing how to design a relational database and implement it in a popular RDBMS, plus some web development experience.
+- **Database theory** is the principles and rules of the relational model. It guarantees a structurally sound database in which every action on the data has predictable results.
+- **Database design** is a structured, step-by-step method for building a database. It ensures the data is accurate and consistent, so information retrieved from it can be trusted.
+- Theory is worth studying for enterprise-wide systems, large web commerce databases, data warehousing or high-end consulting; most people building databases are well served by a solid design method.
+- Designing a database is relatively easy; implementing it in a specific RDBMS on a specific platform is harder.
+
+**Example.** Theory giving predictable results: the foreign-key rule guarantees every order has a real customer, so a count of orders with no matching customer must be 0.
+
+```sql
+SELECT COUNT(*) AS OrphanOrders
+FROM Orders o
+WHERE NOT EXISTS (SELECT 1 FROM Customers c WHERE c.CustomerID = o.CustomerID);
+```
+
+```
+OrphanOrders
+------------
+0
+(1 row(s))
+```
+
+(`NOT EXISTS` is taught in chapter 11.)
+
+**Nuances.**
+
+- "Relational will not be replaced" is the author's opinion as of 2018. NoSQL systems have grown since (see "Beyond the book" under topic 3), but relational databases and SQL remain central.
+
+**Check questions** (set and answered 25 December 2026; the learner treated this topic as low priority):
+
+| # | Question | Answer | Learner's first answer |
+| --- | --- | --- | --- |
+| 1 | The difference between database theory and database design, one sentence each. | Theory: the principles and rules of the relational model. Design: a step-by-step method for building a sound database. | Correct |
+| 2 | Which does the book say most people need, and who should go further into theory? | A design method; theory for those building enterprise-wide, web commerce or data warehouse systems, and high-end consultants. | Correct in outline ("people building production-grade databases") |
+| 3 | Which is harder: designing a database or implementing it in a particular RDBMS? | Implementing it. | Correct |
+
+**How to teach it.** Keep it short; it is motivation, not technique. The theory-versus-design table is the one thing worth retaining.
+
+## Chapter test
+
+Twelve mixed questions, set on 25 December 2026, to be answered from memory. Several retest logged mistakes. The model answers and the learner's answers are added after the attempt.
+
+1. In one sentence each: what is a table, a row, and a column?
+2. Saffron's row in Products has `SupplierID = 2`. Someone runs `DELETE FROM Suppliers WHERE SupplierID = 2;`. What happens, and why?
+3. True or false, with a reason: "A database with one table and no foreign keys isn't relational, because nothing is related to anything."
+4. What is wrong with `Courses (CourseID, CourseName, StudentNames)`, where StudentNames holds `'Asha, Ravi, Meena'`? Which tables would you have instead?
+5. A view `OpenOrders` shows orders whose Status is Pending or Shipped. Order 112 is then updated to Delivered in Orders. Does 112 still appear in the view? Why?
+6. Name the three problems Codd designed the relational model to fix.
+7. Each night a company copies the day's sales totals into a separate database for reports. Which kind of database is that? Describe its data in two points.
+8. Patients and Doctors: a patient sees many doctors and a doctor sees many patients. What kind of relationship is it? Design the missing table: name, key columns, one extra column.
+9. Each country has exactly one capital, and each capital belongs to one country. What kind of relationship is it? A new country might not have chosen its capital yet: which table is primary, and why?
+10. Name one thing the shop database cannot tell you, and what table or column you would add so it could.
+11. Is a pile of unlabelled voice notes on your phone a database? Why or why not?
+12. Can a primary key be NULL? Can a foreign key? For the one that can, give a real example from the notes dataset.
